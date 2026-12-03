@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>djcast — free DJ streaming app for Windows and Mac, with now playing from rekordbox and Serato</title>
-<meta name="description" content="Free, open-source app for Windows and macOS that streams your DJ set to Icecast and Shoutcast, with track titles taken automatically from rekordbox or Serato DJ and your controller's faders.">
+<title>djcast — free DJ streaming app for Windows and Mac, with now playing from rekordbox, Serato and djay</title>
+<meta name="description" content="Free, open-source app for Windows and macOS that streams your DJ set to Icecast and Shoutcast, with track titles taken automatically from rekordbox, Serato DJ or djay Pro.">
 <link rel="canonical" href="https://danmarinescu79.github.io/djcast/">
 <meta name="google-site-verification" content="t1hR1RaAm-snSEtOsHQLwcAyegJgZWmTl7u3jgNvzFc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="djcast">
 <meta property="og:url" content="https://danmarinescu79.github.io/djcast/">
 <meta property="og:title" content="djcast — live streaming for DJs, on Windows and Mac">
-<meta property="og:description" content="Stream your DJ set to Icecast and Shoutcast, with now-playing titles taken automatically from rekordbox and Serato DJ. Free and open source.">
+<meta property="og:description" content="Stream your DJ set to Icecast and Shoutcast, with now-playing titles taken automatically from rekordbox, Serato DJ and djay Pro. Free and open source.">
 <meta property="og:image" content="https://danmarinescu79.github.io/djcast/img/console.png">
 <meta property="og:image:width" content="2000">
 <meta property="og:image:height" content="1040">
@@ -22,7 +22,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "djcast",
-  "description": "Live streaming for DJs to Icecast and Shoutcast, with now-playing titles taken automatically from rekordbox or Serato DJ and the DJ controller's faders.",
+  "description": "Live streaming for DJs to Icecast and Shoutcast, with now-playing titles taken automatically from rekordbox, Serato DJ or djay Pro.",
   "url": "https://danmarinescu79.github.io/djcast/",
   "downloadUrl": "https://github.com/danmarinescu79/djcast/releases/latest",
   "applicationCategory": "MultimediaApplication",
@@ -34,7 +34,7 @@
   "screenshot": "https://danmarinescu79.github.io/djcast/img/console.png",
   "author": { "@type": "Person", "name": "Dan Marinescu", "url": "https://github.com/danmarinescu79" },
   "codeRepository": "https://github.com/danmarinescu79/djcast",
-  "keywords": "DJ streaming, rekordbox, Serato DJ, now playing, Icecast, Shoutcast, Pioneer DDJ, live stream, internet radio"
+  "keywords": "DJ streaming, rekordbox, Serato DJ, djay Pro, now playing, Icecast, Shoutcast, Pioneer DDJ, live stream, internet radio"
 }
 </script>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -137,7 +137,7 @@
   <div class="hero wrap">
     <span class="onair">On air</span>
     <h1>Stream your DJ set.<br><em>The track titles take care of themselves.</em></h1>
-    <p class="lead">djcast sends what you play to Icecast and Shoutcast and reads the track that is actually on air from rekordbox or Serato DJ — the deck it's on and where your faders are. Free and open source, for Windows and Mac.</p>
+    <p class="lead">djcast sends what you play to Icecast and Shoutcast and reads the track that is actually on air from rekordbox, Serato DJ or djay Pro — the deck it's on and where your faders are. Free and open source, for Windows and Mac.</p>
     <div class="cta">
       <a class="btn primary" id="download" href="https://github.com/danmarinescu79/djcast/releases/latest" data-goatcounter-click="download-windows" data-goatcounter-title="Download for Windows">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
@@ -160,8 +160,8 @@
       <div class="grid">
         <div class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a8a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 12l4.5-4.5"/></svg></div>
-          <h3>Now playing from rekordbox and Serato</h3>
-          <p>Reads the decks in real time and follows your channel faders and crossfader over MIDI, so listeners see the track that is really on air. Picks rekordbox or Serato DJ by itself, whichever you open. No database key; with Serato DJ 5 or newer, the controller's faders tell which deck is heard.</p>
+          <h3>Now playing from rekordbox, Serato and djay</h3>
+          <p>Reads the decks in real time and follows your channel faders and crossfader over MIDI, so listeners see the track that is really on air. Picks rekordbox, Serato DJ or djay Pro by itself, whichever you open. No database key; with Serato DJ 5 or newer, the controller's faders tell which deck is heard; djay Pro says by itself which track becomes audible.</p>
         </div>
         <div class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3ecf8e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 18V9M9 18V5M14 18v-7M19 18V8"/></svg></div>
@@ -217,7 +217,7 @@
         <ul class="ticks">
           <li>Test the login before you go live</li>
           <li>Passwords kept in Windows Credential Manager or the macOS Keychain, not in a text file</li>
-          <li>Captures what your DJ software plays (rekordbox, Serato DJ…), or your controller's master (picked automatically for the DDJ-1000) — no extra drivers</li>
+          <li>Captures what your DJ software plays (rekordbox, Serato DJ, djay…), or your controller's master (picked automatically for the DDJ-1000) — no extra drivers. With a controller on ASIO, programs other than rekordbox need its Booth or Master 2 output in a line in or USB sound card</li>
         </ul>
         <div class="media" style="margin-top:28px; max-width:420px"><img src="img/mini.png" width="1040" height="600" loading="lazy" alt="The mini window: live timer, the track on air and output meters."></div>
       </div>
@@ -236,12 +236,13 @@
             <li>Pioneer DDJ-1000 with rekordbox 7.2 on macOS (Apple Silicon): the controller's master over USB, picked automatically</li>
             <li>Channel faders, crossfader and assign switches over MIDI on both systems</li>
             <li>Serato DJ Pro 5.1 on Windows 11: the tracks on the decks, the deck on air from the controller's faders over MIDI</li>
+            <li>djay Pro 6 on Windows 11 with the DDJ-1000: the track on air, sound through a line in</li>
             <li>Icecast 2.4</li>
           </ul>
         </div>
         <div class="card">
           <h3>Not tested yet — can you help?</h3>
-          <p>Other Pioneer DDJ and DJM models, other controllers (the faders can be learned), Serato DJ with its own controllers and on Mac, Intel Macs, Shoutcast servers, VirtualDJ through its tracklist file. Settings → About → <em>Setup report</em> collects what's useful in one click.</p>
+          <p>Other Pioneer DDJ and DJM models, other controllers (the faders can be learned), Serato DJ with its own controllers and on Mac, djay Pro on Mac, Intel Macs, Shoutcast servers, VirtualDJ through its tracklist file. Settings → About → <em>Setup report</em> collects what's useful in one click.</p>
           <p style="margin-top:18px"><a class="btn" href="https://github.com/danmarinescu79/djcast/issues/new?template=setup_report.yml" data-goatcounter-click="setup-report" data-goatcounter-title="Setup report form">Send a setup report</a></p>
         </div>
       </div>
@@ -255,7 +256,7 @@
       <div class="steps">
         <div class="card"><h3>Install</h3><p><strong>Windows:</strong> run the installer. Windows may warn that the file isn't commonly downloaded while djcast is new — choose <em>More info → Run anyway</em>. <strong>Mac:</strong> open the .dmg, drag djcast to Applications, and allow it under Accessibility when it asks, so it can read the decks.</p></div>
         <div class="card"><h3>Add your server</h3><p>Settings → Server: address, port, mount point and password, and the format you want. <em>Test connection</em> tells you right away if the login works.</p></div>
-        <div class="card"><h3>Go live</h3><p>Play in rekordbox or Serato DJ and press <em>Go live</em>. Titles follow your mix; the tracklist and recording build themselves.</p></div>
+        <div class="card"><h3>Go live</h3><p>Play in rekordbox, Serato DJ or djay Pro and press <em>Go live</em>. Titles follow your mix; the tracklist and recording build themselves.</p></div>
       </div>
     </div>
   </section>
@@ -282,7 +283,7 @@
 <footer>
   <div class="wrap">
     <p>© Dan Marinescu · <a href="https://github.com/danmarinescu79/djcast">djcast on GitHub</a> · <a href="https://github.com/danmarinescu79/djcast/blob/main/CHANGELOG.md">Changelog</a></p>
-    <p>djcast is not affiliated with AlphaTheta Corporation, Pioneer DJ or Serato. "rekordbox" is a trademark of AlphaTheta Corporation; "Serato" is a trademark of Serato Limited.</p>
+    <p>djcast is not affiliated with AlphaTheta Corporation, Pioneer DJ, Serato or Algoriddim. "rekordbox" is a trademark of AlphaTheta Corporation; "Serato" is a trademark of Serato Limited; "djay" is a trademark of Algoriddim GmbH.</p>
   </div>
 </footer>
 

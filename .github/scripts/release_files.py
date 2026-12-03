@@ -50,8 +50,9 @@ def main() -> None:
         "djcast to Applications. To show the tracks, allow djcast under System Settings → "
         "Privacy & Security → Accessibility when it asks.\n\n"
         "Installed versions update themselves.\n\n"
-        "Not affiliated with AlphaTheta, Pioneer DJ or Serato. rekordbox is a trademark of AlphaTheta "
-        "Corporation; Serato is a trademark of Serato Limited."
+        "Not affiliated with AlphaTheta, Pioneer DJ, Serato or Algoriddim. rekordbox is a trademark of "
+        "AlphaTheta Corporation; Serato is a trademark of Serato Limited; djay is a trademark of "
+        "Algoriddim GmbH."
     )
     (out_dir / "notes.md").write_text(f"## What's new\n{changes}{install}\n", encoding="utf-8")
 

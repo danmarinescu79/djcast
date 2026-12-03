@@ -115,11 +115,12 @@ The [website](https://danmarinescu79.github.io/djcast/) counts visits and downlo
 [GoatCounter](https://www.goatcounter.com), without cookies or personal data.
 
 ## Disclaimer
-This project is not affiliated with, endorsed by, or connected to AlphaTheta Corporation, Pioneer DJ
-or Serato. "rekordbox" is a trademark of AlphaTheta Corporation; "Serato" is a trademark of Serato
-Limited. djcast only reads what rekordbox shows in its window (through the operating system's
+This project is not affiliated with, endorsed by, or connected to AlphaTheta Corporation, Pioneer DJ,
+Serato or Algoriddim. "rekordbox" is a trademark of AlphaTheta Corporation; "Serato" is a trademark of
+Serato Limited; "djay" is a trademark of Algoriddim GmbH. djcast only reads what rekordbox shows in its window (through the operating system's
 accessibility interface) and, for Serato DJ, which tracks its library database lists on the decks,
-read-only. It does not modify or redistribute any part of either program.
+read-only, and for djay Pro, which tracks its library database lists in the history, read-only. It does
+not modify or redistribute any part of these programs.
 
 ## License
 
