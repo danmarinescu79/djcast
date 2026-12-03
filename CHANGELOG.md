@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 - Now playing from djay Pro: djay notes a track the moment it becomes audible, so the title
   follows what listeners hear, with or without a controller. "Automatic" now also picks djay
   Pro when it's the DJ program that is open
