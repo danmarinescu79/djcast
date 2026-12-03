@@ -77,7 +77,7 @@ enum RekordboxCmd {
     Watch {
         #[arg(short, long, default_value = "djcast.toml")]
         config: PathBuf,
-        /// Override the configured source: auto, live, serato or file (uses nowplaying.text_file).
+        /// Override the configured source: auto, live, serato, djay or file (uses nowplaying.text_file).
         #[arg(short, long)]
         source: Option<String>,
         /// Print deck and mixer state every second.
@@ -252,7 +252,8 @@ fn rekordbox_cmd(cmd: RekordboxCmd) -> Result<()> {
                 Some("file") => SourceKind::TextFile,
                 Some("serato") => SourceKind::Serato,
                 Some("auto") => SourceKind::Auto,
-                Some(other) => anyhow::bail!("unknown source '{other}' (use auto, live, serato or file)"),
+                Some("djay") => SourceKind::Djay,
+                Some(other) => anyhow::bail!("unknown source '{other}' (use auto, live, serato, djay or file)"),
                 None if np.source == SourceKind::None => SourceKind::Auto,
                 None => np.source,
             };

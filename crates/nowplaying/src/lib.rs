@@ -1,9 +1,10 @@
 //! Now-playing detection.
 //!
 //! Each detection method is a [`Source`] (see `docs/research-now-playing.md`):
-//! - `auto`           – `rekordbox-live` or `serato`, whichever program is running
+//! - `auto`           – `rekordbox-live`, `serato` or `djay`, whichever program is running
 //! - `rekordbox-live` – deck contents from the rekordbox window + mixer state from MIDI (instant)
 //! - `serato`         – tracks loaded on Serato DJ's decks (its library database) + MIDI mixer
+//! - `djay`           – the track djay Pro last made audible (its play history)
 //! - `text-file`      – the last line of a file another program writes (VirtualDJ, …)
 //! - planned: `prodjlink` – CDJs / DJM over the network
 //!
@@ -11,6 +12,7 @@
 //! already shows everything we need.
 
 pub mod auto;
+pub mod djay;
 pub mod live;
 pub mod output;
 pub mod procs;
@@ -76,6 +78,8 @@ pub enum SourceKind {
     RekordboxLive,
     /// Tracks loaded on Serato DJ's decks + mixer state from MIDI.
     Serato,
+    /// The track djay Pro made audible last (djay writes it to its history then).
+    Djay,
     /// The last line of a text file written by another DJ program.
     TextFile,
 }
@@ -92,6 +96,7 @@ pub fn create_source(cfg: &NowPlayingConfig) -> anyhow::Result<Option<Box<dyn So
             cfg.crossfader_assign,
             Duration::from_secs_f64(cfg.confirm_secs.max(0.0)),
         )?)),
+        SourceKind::Djay => Some(Box::new(djay::DjaySource::new(Duration::from_secs_f64(cfg.confirm_secs.max(0.0)))?)),
         SourceKind::TextFile => Some(Box::new(textfile::TextFileSource::new(cfg.text_file.trim())?)),
     })
 }

@@ -1,5 +1,5 @@
-//! The "automatic" now-playing source: reads rekordbox or Serato DJ, whichever is running
-//! (rekordbox when both are), and follows a switch from one to the other on its own.
+//! The "automatic" now-playing source: reads rekordbox, Serato DJ or djay Pro, whichever is
+//! running (in that order when several are), and follows a switch from one to another.
 
 use crate::{LiveStatus, NowPlayingConfig, Source, Track, procs};
 use anyhow::{Result, anyhow};
@@ -12,6 +12,7 @@ const CHECK_EVERY: Duration = Duration::from_secs(3);
 pub enum DjApp {
     Rekordbox,
     Serato,
+    Djay,
 }
 
 impl DjApp {
@@ -20,14 +21,16 @@ impl DjApp {
         match self {
             DjApp::Rekordbox => "rekordbox",
             DjApp::Serato => "Serato DJ",
+            // djayApp.exe on Windows; on a Mac the process is "djay Pro".
+            DjApp::Djay => if cfg!(windows) { "djayApp" } else { "djay Pro" },
         }
     }
 }
 
-/// The DJ program the automatic source reads now: rekordbox if it runs, else Serato DJ.
+/// The DJ program the automatic source reads now: rekordbox, else Serato DJ, else djay Pro.
 pub fn running_dj_app() -> Option<DjApp> {
     let names = procs::running();
-    [DjApp::Rekordbox, DjApp::Serato].into_iter().find(|a| procs::program_running(&names, a.program()))
+    [DjApp::Rekordbox, DjApp::Serato, DjApp::Djay].into_iter().find(|a| procs::program_running(&names, a.program()))
 }
 
 pub struct AutoSource {
@@ -58,6 +61,7 @@ impl AutoSource {
             cfg.source = match app {
                 DjApp::Rekordbox => crate::SourceKind::RekordboxLive,
                 DjApp::Serato => crate::SourceKind::Serato,
+                DjApp::Djay => crate::SourceKind::Djay,
             };
             let mut source = crate::create_source(&cfg)?.ok_or_else(|| anyhow!("no source for {app:?}"))?;
             source.set_audible(self.audible);
@@ -77,7 +81,7 @@ impl Source for AutoSource {
         self.follow_running_app()?;
         match &mut self.active {
             Some((_, source)) => source.poll(),
-            None => Err(anyhow!("no DJ program is running (rekordbox or Serato DJ)")),
+            None => Err(anyhow!("no DJ program is running (rekordbox, Serato DJ or djay Pro)")),
         }
     }
 

@@ -326,7 +326,7 @@
   }
 
   const presets = ['off', 'gentle', 'radio', 'loud', 'custom'];
-  const sources = ['auto', 'rekordbox-live', 'serato', 'text-file', 'none'];
+  const sources = ['auto', 'rekordbox-live', 'serato', 'djay', 'text-file', 'none'];
   // Faders, crossfader and the switch delay only matter for the sources that follow the decks.
   const usesMidi = $derived(['auto', 'rekordbox-live', 'serato'].includes(draft.nowplaying.source));
 
@@ -581,6 +581,8 @@
         </div>
       {:else if draft.nowplaying.source === 'serato'}
         <p class="note">{t('np.seratoHint')}</p>
+      {:else if draft.nowplaying.source === 'djay'}
+        <p class="note">{t('np.djayHint')}</p>
       {:else if draft.nowplaying.source === 'auto'}
         <p class="note">{t('np.autoHint')}</p>
       {/if}

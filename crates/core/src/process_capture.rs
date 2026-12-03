@@ -41,7 +41,8 @@ impl Drop for ProcessCapture {
 }
 
 /// DJ programs looked for, in this order, when no program name is given.
-pub const DJ_PROGRAMS: &[&str] = &["rekordbox", "Serato DJ", "VirtualDJ", "Traktor", "djay"];
+/// djay Pro is "djayApp.exe" on Windows and "djay Pro" on a Mac.
+pub const DJ_PROGRAMS: &[&str] = &["rekordbox", "Serato DJ", "djayApp", "VirtualDJ", "Traktor", "djay"];
 
 /// Start capturing the program whose executable name contains `wanted` (e.g. "rekordbox"),
 /// or with an empty `wanted` the first running program of [`DJ_PROGRAMS`].

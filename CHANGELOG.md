@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+- Now playing from djay Pro: djay notes a track the moment it becomes audible, so the title
+  follows what listeners hear, with or without a controller. "Automatic" now also picks djay
+  Pro when it's the DJ program that is open
+- Audio input "One program only" with the name left empty also finds djay Pro
+- When Windows can't open an audio device because a program keeps it for itself (DJ software
+  on ASIO with its controller), djcast says so in plain words and how to get the sound
+  instead of showing an OS error code
+- Settings → Audio explains how to stream from djay, Serato, Traktor and other DJ software
+  on ASIO: through the controller's Booth or Master 2 output into a line in or a USB sound card
+
 ## 0.6.0
 - Now playing works with rekordbox and Serato DJ without changing any setting: the new
   "Automatic" source (the default) uses whichever program is open, rekordbox if both are,

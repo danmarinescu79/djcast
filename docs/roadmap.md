@@ -110,6 +110,19 @@ encrypted database or a key the user has to find. Kept here for the record.
       play/stop leave no trace); on air from the MIDI mixer only (mouse mixing not supported).
       The Serato window exposes no text through UI Automation
 - [ ] Serato on macOS: check where Serato 5 keeps `master.sqlite`
+- [x] Now playing from djay Pro on Windows: `Music\djay\djay Media Library\MediaLibrary.db`
+      (YapDatabase); djay adds a history item when a track becomes audible, so the newest
+      one is on air. The window exposes buttons but not the deck titles
+- [ ] djay Pro on macOS: check the library location and the process name
+- [ ] Sound from DJ software on ASIO without a cable ("djcast ASIO"): with a controller,
+      djay (and Serato, Traktor, VirtualDJ) hold its ASIO driver, and on Windows the
+      DDJ-1000's driver gives it to one program only: a second ASIO client is refused
+      ("DDJ-1000 ASIO 64bit Driver open Failure!"), its Windows side has no usable format even
+      with djay closed, and djay goes back to ASIO by itself when the controller is connected.
+      rekordbox avoids this with PC MASTER OUT. Idea: djcast ships its own ASIO driver that the
+      DJ software picks; it forwards to the controller's driver and keeps a copy for the
+      stream. Check the ASIO SDK licence (Steinberg's own, or GPLv3) against MIT/Apache first.
+      Until then: the controller's Booth or Master 2 output into a line in or USB sound card
 - [ ] Now playing from Traktor (its broadcast metadata, received by a local Icecast endpoint)
 
 ## Backlog

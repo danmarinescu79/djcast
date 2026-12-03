@@ -141,6 +141,7 @@ impl AppConfig {
             let program = match self.nowplaying.source {
                 SourceKind::RekordboxLive => Some("rekordbox"),
                 SourceKind::Serato => Some("Serato DJ"),
+                SourceKind::Djay => Some(djcast_nowplaying::auto::DjApp::Djay.program()),
                 _ => None,
             };
             if let Some(p) = program.filter(|p| procs::program_running(&procs::running(), p)) {

@@ -198,6 +198,32 @@ pub fn start_capture(cfg: &AudioConfig, tx: Sender<Vec<f32>>, levels: Arc<Levels
     if cfg.mode == CaptureMode::Process {
         return start_process_capture(cfg, tx, levels);
     }
+    start_device_capture(cfg, tx, levels).map_err(explain_device_busy)
+}
+
+/// Windows refuses a device that a program holds for itself (ASIO, or WASAPI in exclusive
+/// mode): DJ software does that with its controller. Say so instead of an OS error code.
+fn explain_device_busy(e: anyhow::Error) -> anyhow::Error {
+    let text = format!("{e:#}");
+    if !device_busy(&text) {
+        return e;
+    }
+    log::warn!("capture: {text}");
+    anyhow::anyhow!(
+        "Windows can't open this device: another program keeps it for itself (DJ software on ASIO          usually does that with its controller). Connect the controller's Booth or Master 2 output          to an input of this computer (line in, or a USB sound card) and capture that input"
+    )
+}
+
+/// WASAPI's "in use", "exclusive mode", "endpoint" and "format" errors, as cpal prints them.
+fn device_busy(text: &str) -> bool {
+    // 0x88890008 unsupported format, 0x8889000A device in use, 0x8889000E exclusive mode not
+    // allowed, 0x8889000F endpoint create failed: decimal as cpal prints them, and hex.
+    ["-2004287480", "-2004287478", "-2004287474", "-2004287473", "88890008", "8889000A", "8889000E", "8889000F"]
+        .iter()
+        .any(|code| text.contains(code) || text.to_ascii_uppercase().contains(code))
+}
+
+fn start_device_capture(cfg: &AudioConfig, tx: Sender<Vec<f32>>, levels: Arc<Levels>) -> Result<Capture> {
     #[cfg(target_os = "macos")]
     if cfg.mode == CaptureMode::Loopback {
         check_mac_loopback()?;
@@ -461,6 +487,16 @@ where
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn busy_devices_get_a_plain_explanation() {
+        let seen = "no usable config for device 'Line In (PIONEER DJ DDJ-1000)': Failed to get mix format:                     OS Error -2004287480 (FormatMessageW() returned error 317) (os error -2004287480)";
+        assert!(device_busy(seen));
+        assert!(device_busy("Failed to initialize audio client: OS Error -2004287473"));
+        assert!(!device_busy("device 'Speakers' not found"));
+        let e = explain_device_busy(anyhow::anyhow!("{seen}"));
+        assert!(e.to_string().starts_with("Windows can't open this device"), "{e}");
+    }
 
     const fn ch(count: usize, offset: usize) -> Channels {
         Channels { count, offset }
