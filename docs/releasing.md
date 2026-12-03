@@ -84,7 +84,7 @@ Certificates → Developer ID Application) and replace `APPLE_CERTIFICATE`. Mac 
 
 ## macOS build (local)
 
-Needs Xcode, Rust, CMake (`brew install cmake`, for Opus) and Node 22.
+Needs Xcode, Rust, CMake (`brew install cmake`, for Opus) and Node 26 (`.nvmrc`).
 ```sh
 cd apps/desktop
 npx tauri build -c '{"bundle":{"createUpdaterArtifacts":false}}'

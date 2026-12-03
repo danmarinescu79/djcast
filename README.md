@@ -20,6 +20,7 @@ and Serato DJ. Written in Rust, for Windows and macOS.
 - Instant now playing from rekordbox: the decks as shown in its window, plus your channel
   faders and crossfader over MIDI to pick the deck that is on air (no database key needed)
 - Now playing from Serato DJ 5+ (the tracks loaded on its decks, plus your faders over MIDI)
+- Now playing from djay Pro (the track it makes audible, no controller needed)
 - Now playing from a text file another DJ program keeps up to date (VirtualDJ and others)
 - `nowplaying.txt` / `artist.txt` / `title.txt` for OBS, plus a timestamped tracklist per session
 
@@ -49,7 +50,7 @@ Requires Rust (`rustup`) and CMake (for Opus). On Windows, also the Visual Studi
 cargo build --release
 ```
 
-Desktop app (needs Node.js 22 too):
+Desktop app (needs Node.js 26 too, the version in `.nvmrc`):
 
 ```sh
 cd apps/desktop
